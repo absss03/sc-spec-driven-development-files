@@ -9,3 +9,10 @@ yarn-error.log*
 .pnp.js
 
 .vscode/*
+
+/.tools/
+/.next/
+/dist/
+/test-results/
+/playwright-report/
+*.tsbuildinfo

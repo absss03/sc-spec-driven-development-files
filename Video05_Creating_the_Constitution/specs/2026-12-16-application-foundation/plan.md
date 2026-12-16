@@ -1,6 +1,6 @@
 # Application Foundation — Implementation Plan
 
-Status: Planned; not implemented.
+Status: Implemented and validated on 2026-12-16; all five steps complete. See validation.md for results and evidence.
 
 ## Goal
 
@@ -14,11 +14,13 @@ Implement phase 1 of the [roadmap](../roadmap.md) according to [requirements.md]
 
 | Decision | Selected version / reference | Status |
 | --- | --- | --- |
-| Node.js LTS and npm prerequisites | Pending verification | Pending |
-| Next.js, React, and React DOM | Pending verification | Pending |
-| TypeScript and required type packages | Pending verification | Pending |
-| Playwright and Chromium setup | Pending verification | Pending |
-| Official documentation references | Pending Context7 lookup | Pending |
+| Node.js LTS and npm prerequisites | Node.js 24.24.0 (Krypton LTS), npm 11.21.3 | Verified against nodejs.org release index |
+| Next.js, React, and React DOM | Next.js 16.4.5; React and React DOM 19.3.1 | npm metadata: Node >=20.9; React ^19 supported |
+| TypeScript and required type packages | TypeScript 5.9.3; @types/node 24.19.5; @types/react 19.3.4; @types/react-dom 19.3.0 | Exact versions verified in npm |
+| Playwright and Chromium setup | @playwright/test 1.65.2; `npx playwright install chromium` | Node >=20; production webServer and viewport projects |
+| Official documentation references | Context7 `/vercel/next.js/v16.4.5` and `/microsoft/playwright/v1.65.2` | Resolved library IDs before fetching docs |
+
+References: [Next.js installation](https://github.com/vercel/next.js/blob/v16.4.5/docs/01-app/01-getting-started/01-installation.mdx), [CSS Modules](https://github.com/vercel/next.js/blob/v16.4.5/docs/01-app/01-getting-started/11-css.mdx), [Playwright webServer](https://github.com/microsoft/playwright/blob/v1.65.2/docs/src/test-webserver-js.md), [emulation](https://github.com/microsoft/playwright/blob/v1.65.2/docs/src/emulation.md), [Node releases](https://nodejs.org/dist/index.json). Context7's migration excerpt mentions an older Node minimum (18.17); the selected package's actual engine requirement (>=20.9) takes precedence. Node 24 satisfies both framework and test runner requirements.
 
 ## 2. Prepare the foundation
 
@@ -48,6 +50,6 @@ Implement phase 1 of the [roadmap](../roadmap.md) according to [requirements.md]
 - Resolve failures before marking the phase complete. Do not treat specifications or planned commands as proof of working software.
 - Limit implementation to Application Foundation; retain later roadmap phases as future work.
 
-## Current documentation change
+## Original specification-only change (historical)
 
-Create only plan.md, requirements.md, and validation.md in this directory. Keep the existing branch and base specs. Do not install dependencies, change application code, create commits, or mark application validation as executed while authoring these documents.
+The original change created only the three feature documents. The user's subsequent implementation request authorizes application code, dependency installation, and validation. Keep the existing branch and base specs; no commit is required.

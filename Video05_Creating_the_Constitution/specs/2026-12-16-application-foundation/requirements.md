@@ -1,6 +1,6 @@
 # Application Foundation — Requirements
 
-Status: Specified; implementation and validation pending.
+Status: Implemented and validated on 2026-12-16. See validation.md for executed checks and evidence.
 
 ## Purpose and references
 
@@ -29,4 +29,4 @@ This phase introduces no database, catalog data, agent registration, appointment
 
 ## Completion
 
-All requirements must pass their linked checks in validation.md. Documentation creation alone does not complete phase 1. The current change creates these specifications only; it does not implement the application or report application checks as passed.
+All requirements must pass their linked checks in validation.md. Documentation creation alone does not complete phase 1. Implementation now passes V-01 through V-12, with actual command results, desktop/mobile captures, contrast measurements, and motion observations recorded in validation.md.

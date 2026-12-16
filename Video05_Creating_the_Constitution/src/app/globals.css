@@ -1,0 +1,10 @@
+:root {
+  color-scheme: dark;
+  background: #080e19;
+  color: #f1f6fb;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+::selection { background: #a5f3d5; color: #080e19; }

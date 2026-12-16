@@ -1,14 +1,27 @@
 {
   "name": "agentclinic",
   "version": "1.0.0",
-  "description": "",
-  "main": "dist/index.js",
+  "description": "A fictional clinic for AI agents. A spec-driven development demo.",
+  "engines": { "node": "24.x", "npm": "11.x" },
+  "packageManager": "npm@11.21.3",
   "scripts": {
-    "build": "tsc"
+    "dev": "next dev",
+    "typecheck": "next typegen && tsc --noEmit",
+    "build": "next build",
+    "start": "next start",
+    "test:e2e": "playwright test"
   },
-  "dependencies": {},
+  "dependencies": {
+    "next": "16.4.5",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
   "devDependencies": {
-    "typescript": "^5.5.3"
+    "@playwright/test": "1.65.2",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.9.3"
   },
   "private": true
 }
