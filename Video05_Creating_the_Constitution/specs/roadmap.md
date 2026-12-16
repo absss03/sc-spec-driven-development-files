@@ -2,7 +2,7 @@
 
 ## How to Proceed
 
-Implement the phases in order. Before each phase, write a short feature specification covering behavior, boundaries, and acceptance criteria. Close each phase with a demonstration, the relevant checks, and updated documentation. Split a phase into smaller increments if it becomes too large.
+Implement the phases in order. Before each phase, write a short feature specification covering behavior, boundaries, and acceptance criteria. Close each phase with a demonstration, Vitest validation via `npm test`, type checking, a build, relevant Playwright browser checks via `npm run test:e2e`, and updated documentation. Split a phase into smaller increments if it becomes too large.
 
 This roadmap defines the order and expected outcomes. Feature specifications will define screens, fields, and detailed rules, following the scope in [mission.md](mission.md) and the decisions in [tech-stack.md](tech-stack.md).
 
@@ -10,7 +10,7 @@ This roadmap defines the order and expected outcomes. Feature specifications wil
 
 Set up Next.js, strict TypeScript, basic styles, and an AgentClinic welcome page. Select and pin compatible dependency versions.
 
-**Completion:** The application runs locally, displays the page, and passes type checking and a build. The README documents requirements and commands.
+**Completion:** The application runs locally, displays the page, and passes Vitest welcome-content tests, Playwright browser checks, type checking, and a build. The README documents requirements and commands.
 
 ## Phase 2 — Demo Database
 
@@ -40,7 +40,7 @@ Specify the resource being booked, appointment duration, time zone, and availabi
 
 Allow a person to select a registered agent, a therapy, and an available time slot, then confirm the booking.
 
-**Completion:** The appointment persists. The server rejects invalid references and conflicts according to the rules from phase 5. An integration test verifies that two attempts to book the same resource and time slot cannot produce a double booking.
+**Completion:** The appointment persists. The server rejects invalid references and conflicts according to the rules from phase 5. A Vitest integration test against SQLite verifies that two attempts to book the same resource and time slot cannot produce a double booking.
 
 ## Phase 7 — Agent Dashboard
 
@@ -58,7 +58,7 @@ Present appointments by date with their agent, therapy, resource, and time.
 
 Review visual presentation, responsive layout, keyboard navigation, and error messages. Document a short demo walkthrough and how to reset its data.
 
-**Completion:** From a clean installation, a person can browse an ailment, register an agent, book an appointment, and view it in both dashboards. Demo data can be reset to repeat the walkthrough. Type checking, the build, and business rule tests pass, and each feature can be traced to its specification and verification.
+**Completion:** From a clean installation, a person can browse an ailment, register an agent, book an appointment, and view it in both dashboards. Demo data can be reset to repeat the walkthrough. Vitest unit and integration tests, Playwright browser checks, type checking, and the build pass, and each feature can be traced to its specification and verification.
 
 ## After the MVP
 

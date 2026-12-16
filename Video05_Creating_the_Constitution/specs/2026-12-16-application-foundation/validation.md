@@ -1,6 +1,6 @@
 ﻿# Application Foundation — Validation
 
-Status: Complete. V-01 through V-12 passed on 2026-12-16.
+Status: Complete. V-01 through V-13 passed on 2026-12-16. The Vitest follow-up results are recorded below; original validation evidence is retained.
 
 This records executed checks against [requirements.md](requirements.md) and [plan.md](plan.md). Visual review was performed by the coding agent using actual Chromium screenshots and browser inspection; it is not a claim of a separate human usability audit.
 
@@ -14,6 +14,7 @@ This records executed checks against [requirements.md](requirements.md) and [pla
 | Operating system | Windows x64, Windows NT 10.0.26200 |
 | Node.js and npm versions | 24.24.0 LTS / 11.21.3 |
 | Next.js, React, TypeScript, Playwright | 16.4.5 / 19.3.1 / 5.9.3 / 1.65.2 |
+| Vitest (testing update) | 5.1.2; Node test environment |
 | Chromium version | Chrome for Testing 159.0.8154.6, Playwright revision 1255 |
 | Local URL | `http://localhost:3000` (automated inspection: `http://127.0.0.1:3000`) |
 
@@ -35,6 +36,7 @@ The host initially lacked Node.js on PATH. An official Node.js archive was unpac
 | V-10 Manual visual review | AF-05–AF-07 | Pass | Inspected [desktop](evidence/desktop.png) and [mobile](evidence/mobile.png) screenshots. Dark background, mint and lavender accents, CSS robot/orbits/glow, readable text, no overlap or clipping. Three columns on desktop; cards stack on mobile. |
 | V-11 Manual accessibility and motion | AF-06, AF-07 | Pass | Reviewed source and Chromium accessibility tree: main/footer landmarks; one h1, then h2 and h3 headings; all artwork hidden with aria-hidden. Text contrast measurements and motion samples recorded below. |
 | V-12 README walkthrough | AF-08–AF-10 | Pass | Followed installation, Chromium setup, typecheck, build, development, production and browser-test workflow with the documented runtime. Browser suite automatically started and stopped the production server. Windows sandbox needed process-creation permission; no application setup step was missing. |
+| V-13 Vitest validation | AF-01–AF-04, AF-08–AF-10 | Pass | `npm test`, exit 0; one file, three tests. Rendered synchronous welcome content, exactly three static capability cards, absence of interactive controls, root layout language, and clinic metadata. Vitest discovered only `*.test.ts`; Playwright separately discovered and passed four browser checks. |
 
 ## Automated run
 
@@ -47,6 +49,20 @@ The host initially lacked Node.js on PATH. An official Node.js archive was unpac
 | `npm run test:e2e` | Exit 0; **4 passed (16.7s)**, two tests per viewport |
 | Development and production walkthrough | Both HTTP 200; required content confirmed in Chromium; servers stopped |
 | `git diff --check` | Exit 0; only repository LF/CRLF notices |
+
+## Vitest testing update — 2026-12-16
+
+The testing decision in tech-stack.md now applies to the foundation. Updated requirements, plan, roadmap, README, and runner discovery accordingly. Added `tests/welcome.test.ts`; no application behavior changed. Type checking includes `vitest.config.mts` and both test suites. The existing browser checks remain responsible for CSS layout, motion, and browser behavior; the Node rendering tests do not establish visual or accessibility conformance.
+
+| Command / action | Actual outcome |
+| --- | --- |
+| `npm test` | Exit 0; **3 passed**, one Vitest file; no server or browser required |
+| `npm run typecheck` | Exit 0; includes tests and runner configurations |
+| `npm run build` | Exit 0; static `/` generated |
+| `npm run test:e2e` | Blocked before tests because port 3000 was already occupied; existing server left running |
+| `npm run test:e2e -- --config tmp/playwright.validation.config.ts` | Same suite using a temporary ignored configuration with port 3100; **4 passed**, desktop and mobile, without collecting Vitest tests |
+
+The temporary browser configuration changes only the test directory's relative path and server URL/port; production browser settings and assertions are unchanged. Windows initially blocked Vitest's subprocess with `spawn EPERM`; the rerun with process permission passed. The original installation counts above predate Vitest and are historical, not a claim of a new clean-install run for this update.
 
 ## Visual, accessibility and motion evidence
 
@@ -80,4 +96,4 @@ Normal-motion inspection confirmed two 800 ms entrance animations finish at opac
 
 ## Completion gate
 
-All checks V-01 through V-12 passed and cover AF-01 through AF-10. Phase 1 is complete. Database, catalog, registration, appointments, dashboards, authentication and deployment remain outside this increment.
+All checks V-01 through V-13 passed and cover AF-01 through AF-10, including the Vitest testing update. Phase 1 is complete. Database, catalog, registration, appointments, dashboards, authentication and deployment remain outside this increment.

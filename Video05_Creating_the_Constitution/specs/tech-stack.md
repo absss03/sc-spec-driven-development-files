@@ -11,6 +11,7 @@
 | Data access | Parameterized SQL through better-sqlite3 in server modules | Keep queries explicit and limit the layers needed for the MVP. |
 | Styling | CSS Modules and minimal global styles | Build a consistent interface without adding a visual framework initially. |
 | Package management | npm with a versioned package-lock.json | Make dependency installation reproducible. |
+| Validation tests | Vitest for unit and integration tests | Validate business rules and server input validation with repeatable automated tests. |
 
 Select and pin exact versions when implementing the project foundation. These decisions describe the target stack rather than an implemented application.
 
@@ -34,8 +35,9 @@ Select and pin exact versions when implementing the project foundation. These de
 
 ## Quality
 
-- Run type checking and a build for every increment that changes code.
-- Test relevant business rules, especially input validation and booking conflicts, including integration with SQLite and prevention of double bookings.
+- Run Vitest tests with `npm test`, type checking, and a build for every increment that changes code. The test command runs once and exits for local and CI validation.
+- Use Vitest to test relevant business rules, especially input validation and booking conflicts, including integration with SQLite and prevention of double bookings. Name these tests `*.test.ts` under `src/` or `tests/`.
+- Keep Playwright browser tests as `*.spec.ts` under `tests/` and run them separately with `npm run test:e2e`.
 - Walk through the main flow in a modern browser before completing the MVP.
 - Provide labeled forms, keyboard navigation, and clear error, loading, and empty states.
 - Choose additional testing and lint tools in the phase that needs them, and document their commands in the README.
